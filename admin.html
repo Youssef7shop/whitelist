@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Admin Panel | Roleplay</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+<body>
+
+<header class="dashboard-nav">
+
+    <a href="admin.html" class="logo">
+
+        <span>RP</span>
+
+        ADMIN PANEL
+
+    </a>
+
+    <button
+        id="logoutBtn"
+        class="logout-btn"
+    >
+        Logout
+    </button>
+
+</header>
+
+
+<main class="admin-page">
+
+
+    <div class="admin-header">
+
+        <div>
+
+            <p>ADMINISTRATION</p>
+
+            <h1>Dashboard</h1>
+
+        </div>
+
+
+        <div
+            id="adminWhitelistStatus"
+            class="admin-status"
+        >
+            Checking...
+        </div>
+
+    </div>
+
+
+    <!-- Statistics -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <span>Total Applications</span>
+
+            <strong id="totalApplications">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span>Pending</span>
+
+            <strong id="pendingApplications">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span>Accepted</span>
+
+            <strong id="acceptedApplications">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span>Rejected</span>
+
+            <strong id="rejectedApplications">
+                0
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- Whitelist Control -->
+
+    <section class="admin-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span>WHITELIST CONTROL</span>
+
+                <h2>
+                    Global Whitelist
+                </h2>
+
+            </div>
+
+            <button
+                id="toggleWhitelist"
+                class="btn primary"
+            >
+                CLOSE WHITELIST
+            </button>
+
+        </div>
+
+
+        <p id="adminStatusDescription">
+            Applications are currently open.
+        </p>
+
+    </section>
+
+
+    <!-- Applications -->
+
+    <section class="admin-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span>APPLICATIONS</span>
+
+                <h2>
+                    Whitelist Requests
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="filter-bar">
+
+            <input
+                type="text"
+                id="searchApplications"
+                placeholder="Search applicant..."
+            >
+
+
+            <select id="statusFilter">
+
+                <option value="all">
+                    All
+                </option>
+
+                <option value="pending">
+                    Pending
+                </option>
+
+                <option value="accepted">
+                    Accepted
+                </option>
+
+                <option value="rejected">
+                    Rejected
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div
+            id="applicationsList"
+            class="applications-list"
+        >
+
+            <div class="empty-state">
+                No applications yet.
+            </div>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+<script src="js/admin.js"></script>
+
+</body>
+</html>

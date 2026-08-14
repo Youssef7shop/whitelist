@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Roleplay</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body class="auth-page">
+
+<div class="auth-container">
+
+    <div class="auth-logo">
+        <span>RP</span>
+        ROLEPLAY
+    </div>
+
+    <div class="auth-box">
+
+        <h1>Create Account</h1>
+
+        <p class="auth-subtitle">
+            Create your account to apply for Whitelist.
+        </p>
+
+        <form id="registerForm">
+
+            <label>Username</label>
+
+            <input
+                type="text"
+                id="registerUsername"
+                placeholder="Your username"
+                required
+            >
+
+            <label>Email</label>
+
+            <input
+                type="email"
+                id="registerEmail"
+                placeholder="you@example.com"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                id="registerPassword"
+                placeholder="Create a password"
+                required
+            >
+
+            <label>Confirm Password</label>
+
+            <input
+                type="password"
+                id="registerConfirm"
+                placeholder="Repeat your password"
+                required
+            >
+
+            <button
+                type="submit"
+                class="btn primary full"
+            >
+                CREATE ACCOUNT
+            </button>
+
+        </form>
+
+        <p id="registerMessage" class="message"></p>
+
+        <p class="auth-footer">
+
+            Already have an account?
+
+            <a href="login.html">
+                Login
+            </a>
+
+        </p>
+
+    </div>
+
+    <a href="index.html" class="back-link">
+        ← Back to website
+    </a>
+
+</div>
+
+<script src="js/auth.js"></script>
+
+</body>
+</html>
