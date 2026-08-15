@@ -194,3 +194,93 @@ router.get("/me", authenticate, async (req, res) => {
     });
   }
 });
+const express = require("express");
+const bcrypt = require("bcrypt");
+const pool = require("../config/database");
+
+const router = express.Router();
+
+router.post("/login", async (req, res) => {
+
+  try {
+
+    const {
+      email,
+      password
+    } = req.body;
+
+    const result = await pool.query(
+      `
+      SELECT
+        id,
+        username,
+        email,
+        password_hash,
+        role,
+        status
+      FROM users
+      WHERE email = $1
+      `,
+      [email]
+    );
+
+    const user = result.rows[0];
+
+    if (!user) {
+
+      return res.status(401).json({
+        success: false,
+        message: "Invalid credentials"
+      });
+    }
+
+    const passwordCorrect =
+      await bcrypt.compare(
+        password,
+        user.password_hash
+      );
+
+    if (!passwordCorrect) {
+
+      return res.status(401).json({
+        success: false,
+        message: "Invalid credentials"
+      });
+    }
+
+    if (user.status !== "active") {
+
+      return res.status(403).json({
+        success: false,
+        message: "Account disabled"
+      });
+    }
+
+    req.session.user = {
+      id: user.id,
+      username: user.username,
+      role: user.role
+    };
+
+    res.json({
+      success: true,
+
+      user: {
+        id: user.id,
+        username: user.username,
+        role: user.role
+      }
+    });
+
+  } catch (error) {
+
+    console.error(error);
+
+    res.status(500).json({
+      success: false,
+      message: "Server error"
+    });
+  }
+});
+
+module.exports = router;
