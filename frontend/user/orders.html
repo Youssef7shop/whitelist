@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>My Orders</title>
+
+  <link
+    rel="stylesheet"
+    href="../css/style.css"
+  >
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+  <div class="navbar-inner">
+
+    <a href="dashboard.html" class="logo">
+      SocialShop
+    </a>
+
+    <nav class="nav-links">
+
+      <a href="dashboard.html">
+        Dashboard
+      </a>
+
+      <a href="new-order.html">
+        New Order
+      </a>
+
+      <a href="orders.html">
+        Orders
+      </a>
+
+    </nav>
+
+  </div>
+
+</header>
+
+
+<main class="dashboard">
+
+  <div class="container">
+
+    <h1>My Orders</h1>
+
+    <p class="muted">
+      Track all your orders.
+    </p>
+
+    <div
+      class="table-wrapper"
+      style="margin-top:25px"
+    >
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>ID</th>
+            <th>Platform</th>
+            <th>Service</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+
+        </thead>
+
+        <tbody id="ordersTable">
+
+          <tr>
+            <td colspan="7">
+              Loading...
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</main>
+
+
+<script src="../js/api.js"></script>
+<script src="../js/orders.js"></script>
+
+</body>
+</html>

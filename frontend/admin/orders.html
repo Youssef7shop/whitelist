@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Admin Orders</title>
+
+  <link
+    rel="stylesheet"
+    href="../css/style.css"
+  >
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+  <div class="navbar-inner">
+
+    <a href="dashboard.html" class="logo">
+      Admin
+    </a>
+
+    <nav class="nav-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="orders.html">Orders</a>
+      <a href="users.html">Users</a>
+      <a href="services.html">Services</a>
+    </nav>
+
+  </div>
+
+</header>
+
+
+<main class="dashboard">
+
+  <div class="container">
+
+    <h1>Orders</h1>
+
+    <p class="muted">
+      Manage all customer orders.
+    </p>
+
+    <div
+      class="table-wrapper"
+      style="margin-top:25px"
+    >
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Platform</th>
+            <th>Service</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+
+        </thead>
+
+        <tbody id="ordersTable">
+          <tr>
+            <td colspan="8">
+              Loading...
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</main>
+
+
+<script src="../js/api.js"></script>
+
+<script>
+
+function escapeHtml(value) {
+
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+
+}
+
+
+async function loadOrders() {
+
+  const table =
+    document.getElementById("ordersTable");
+
+  try {
+
+    const data =
+      await apiRequest("/admin/orders");
+
+    table.innerHTML = "";
+
+    data.orders.forEach(order => {
+
+      const row =
+        document.createElement("tr");
+
+      row.innerHTML = `
+
+        <td>#${order.id}</td>
+
+        <td>
+          ${escapeHtml(order.username)}
+        </td>
+
+        <td>
+          ${escapeHtml(order.platform)}
+        </td>
+
+        <td>
+          ${escapeHtml(order.service_name)}
+        </td>
+
+        <td>
+          ${order.quantity}
+        </td>
+
+        <td>
+          ${Number(order.price).toFixed(2)} DH
+        </td>
+
+        <td>
+
+          <select
+            class="status-select"
+            data-id="${order.id}"
+          >
+
+            ${createStatusOptions(order.status)}
+
+          </select>
+
+        </td>
+
+        <td>
+
+          <button
+            class="btn btn-primary update-order"
+            data-id="${order.id}"
+          >
+            Update
+          </button>
+
+        </td>
+      `;
+
+      table.appendChild(row);
+
+    });
+
+    document
+      .querySelectorAll(".update-order")
+      .forEach(button => {
+
+        button.addEventListener(
+          "click",
+          updateOrder
+        );
+
+      });
+
+  } catch (error) {
+
+    table.innerHTML = `
+      <tr>
+        <td colspan="8">
+          ${escapeHtml(error.message)}
+        </td>
+      </tr>
+    `;
+
+  }
+
+}
+
+
+function createStatusOptions(current) {
+
+  const statuses = [
+    "pending",
+    "processing",
+    "completed",
+    "cancelled",
+    "failed"
+  ];
+
+  return statuses.map(status => `
+    <option
+      value="${status}"
+      ${status === current ? "selected" : ""}
+    >
+      ${status}
+    </option>
+  `).join("");
+
+}
+
+
+async function updateOrder(event) {
+
+  const id =
+    event.currentTarget.dataset.id;
+
+  const select =
+    document.querySelector(
+      `.status-select[data-id="${id}"]`
+    );
+
+  const status =
+    select.value;
+
+  try {
+
+    await apiRequest(
+      `/admin/orders/${id}`,
+      {
+        method: "PATCH",
+
+        body: JSON.stringify({
+          status
+        })
+      }
+    );
+
+    await loadOrders();
+
+  } catch (error) {
+
+    alert(error.message);
+
+  }
+
+}
+
+
+loadOrders();
+
+</script>
+
+</body>
+</html>

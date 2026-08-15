@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>New Order</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+  <div class="navbar-inner">
+
+    <a href="dashboard.html" class="logo">
+      SocialShop
+    </a>
+
+    <nav class="nav-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="new-order.html">New Order</a>
+      <a href="orders.html">Orders</a>
+    </nav>
+
+  </div>
+
+</header>
+
+<main class="dashboard">
+
+  <div class="container">
+
+    <div class="auth-card">
+
+      <h1>New Order</h1>
+
+      <p class="muted">
+        Select a service and create your order.
+      </p>
+
+      <form id="orderForm">
+
+        <div class="form-group">
+
+          <label>Service</label>
+
+          <select id="service" required>
+            <option value="">
+              Loading services...
+            </option>
+          </select>
+
+        </div>
+
+        <div class="form-group">
+
+          <label>Target URL / Username</label>
+
+          <input
+            id="target"
+            type="text"
+            placeholder="https://..."
+            required
+          >
+
+        </div>
+
+        <div class="form-group">
+
+          <label>Quantity</label>
+
+          <input
+            id="quantity"
+            type="number"
+            min="1"
+            required
+          >
+
+        </div>
+
+        <div class="card" style="margin-top:20px">
+
+          <p class="muted">
+            Estimated Price
+          </p>
+
+          <div
+            id="price"
+            class="stat-number"
+          >
+            0.00 DH
+          </div>
+
+        </div>
+
+        <button
+          class="btn btn-primary form-submit"
+          type="submit"
+        >
+          Place Order
+        </button>
+
+        <div id="message" class="message"></div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</main>
+
+<script src="../js/api.js"></script>
+
+<script>
+
+let services = [];
+
+const serviceSelect =
+  document.getElementById("service");
+
+const quantityInput =
+  document.getElementById("quantity");
+
+const priceElement =
+  document.getElementById("price");
+
+const message =
+  document.getElementById("message");
+
+
+async function loadServices() {
+
+  try {
+
+    const data =
+      await apiRequest("/services");
+
+    services = data.services;
+
+    serviceSelect.innerHTML =
+      '<option value="">Choose a service</option>';
+
+    services.forEach(service => {
+
+      const option =
+        document.createElement("option");
+
+      option.value = service.id;
+
+      option.textContent =
+        `${service.platform} — ${service.name}`;
+
+      serviceSelect.appendChild(option);
+
+    });
+
+  } catch (error) {
+
+    message.textContent =
+      error.message;
+
+  }
+}
+
+
+function calculatePreview() {
+
+  const service =
+    services.find(
+      item =>
+        Number(item.id) ===
+        Number(serviceSelect.value)
+    );
+
+  const quantity =
+    Number(quantityInput.value);
+
+  if (!service || !quantity) {
+
+    priceElement.textContent =
+      "0.00 DH";
+
+    return;
+  }
+
+  if (
+    quantity < service.min_quantity ||
+    quantity > service.max_quantity
+  ) {
+
+    priceElement.textContent =
+      "Invalid quantity";
+
+    return;
+  }
+
+  const price =
+    Number(service.price_per_1000) *
+    quantity /
+    1000;
+
+  priceElement.textContent =
+    `${price.toFixed(2)} DH`;
+}
+
+
+serviceSelect.addEventListener(
+  "change",
+  calculatePreview
+);
+
+quantityInput.addEventListener(
+  "input",
+  calculatePreview
+);
+
+
+document
+  .getElementById("orderForm")
+  .addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    message.textContent = "";
+
+    const serviceId =
+      serviceSelect.value;
+
+    const target =
+      document.getElementById("target")
+        .value
+        .trim();
+
+    const quantity =
+      Number(quantityInput.value);
+
+    try {
+
+      const data =
+        await apiRequest("/orders", {
+
+          method: "POST",
+
+          body: JSON.stringify({
+            serviceId,
+            target,
+            quantity
+          })
+
+        });
+
+      message.textContent =
+        `Order #${data.order.id} created successfully.`;
+
+      document
+        .getElementById("orderForm")
+        .reset();
+
+      priceElement.textContent =
+        "0.00 DH";
+
+    } catch (error) {
+
+      message.textContent =
+        error.message;
+
+    }
+
+  });
+
+
+loadServices();
+
+</script>
+
+</body>
+</html>

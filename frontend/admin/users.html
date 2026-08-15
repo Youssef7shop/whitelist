@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Users</title>
+
+  <link
+    rel="stylesheet"
+    href="../css/style.css"
+  >
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+  <div class="navbar-inner">
+
+    <a href="dashboard.html" class="logo">
+      Admin
+    </a>
+
+    <nav class="nav-links">
+
+      <a href="dashboard.html">
+        Dashboard
+      </a>
+
+      <a href="orders.html">
+        Orders
+      </a>
+
+      <a href="users.html">
+        Users
+      </a>
+
+      <a href="services.html">
+        Services
+      </a>
+
+    </nav>
+
+  </div>
+
+</header>
+
+
+<main class="dashboard">
+
+  <div class="container">
+
+    <h1>Users</h1>
+
+    <div
+      class="table-wrapper"
+      style="margin-top:25px"
+    >
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Balance</th>
+            <th>Status</th>
+            <th>Created</th>
+          </tr>
+
+        </thead>
+
+        <tbody id="usersTable">
+
+          <tr>
+            <td colspan="7">
+              Loading...
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</main>
+
+
+<script src="../js/api.js"></script>
+
+<script>
+
+function escapeHtml(value) {
+
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+
+}
+
+
+async function loadUsers() {
+
+  const table =
+    document.getElementById("usersTable");
+
+  try {
+
+    const data =
+      await apiRequest("/admin/users");
+
+    table.innerHTML = "";
+
+    data.users.forEach(user => {
+
+      const row =
+        document.createElement("tr");
+
+      row.innerHTML = `
+
+        <td>#${user.id}</td>
+
+        <td>
+          ${escapeHtml(user.username)}
+        </td>
+
+        <td>
+          ${escapeHtml(user.email)}
+        </td>
+
+        <td>
+          ${escapeHtml(user.role)}
+        </td>
+
+        <td>
+          ${Number(user.balance).toFixed(2)} DH
+        </td>
+
+        <td>
+          ${escapeHtml(user.status)}
+        </td>
+
+        <td>
+          ${new Date(
+            user.created_at
+          ).toLocaleDateString()}
+        </td>
+
+      `;
+
+      table.appendChild(row);
+
+    });
+
+  } catch (error) {
+
+    table.innerHTML = `
+      <tr>
+        <td colspan="7">
+          ${escapeHtml(error.message)}
+        </td>
+      </tr>
+    `;
+
+  }
+
+}
+
+loadUsers();
+
+</script>
+
+</body>
+</html>

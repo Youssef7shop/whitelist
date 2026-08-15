@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Notifications</title>
+
+  <link
+    rel="stylesheet"
+    href="../css/style.css"
+  >
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+  <div class="navbar-inner">
+
+    <a href="dashboard.html" class="logo">
+      Admin
+    </a>
+
+    <nav class="nav-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="orders.html">Orders</a>
+      <a href="users.html">Users</a>
+      <a href="services.html">Services</a>
+      <a href="notifications.html">Notifications</a>
+    </nav>
+
+  </div>
+
+</header>
+
+
+<main class="dashboard">
+
+  <div class="container">
+
+    <h1>Notifications</h1>
+
+    <div id="notifications"></div>
+
+  </div>
+
+</main>
+
+
+<script src="../js/api.js"></script>
+
+<script>
+
+async function loadNotifications() {
+
+  const container =
+    document.getElementById("notifications");
+
+  try {
+
+    const data =
+      await apiRequest(
+        "/admin/notifications"
+      );
+
+    container.innerHTML = "";
+
+    if (!data.notifications.length) {
+
+      container.innerHTML =
+        `<div class="card">
+          No notifications.
+        </div>`;
+
+      return;
+    }
+
+    data.notifications.forEach(notification => {
+
+      const card =
+        document.createElement("div");
+
+      card.className = "card";
+
+      card.style.marginTop = "15px";
+
+      card.innerHTML = `
+
+        <h3>
+          ${escapeHtml(notification.title)}
+        </h3>
+
+        <p class="muted">
+          ${escapeHtml(notification.message)}
+        </p>
+
+        <small>
+          ${new Date(
+            notification.created_at
+          ).toLocaleString()}
+        </small>
+
+      `;
+
+      container.appendChild(card);
+
+    });
+
+  } catch (error) {
+
+    container.innerHTML =
+      `<div class="card">
+        ${escapeHtml(error.message)}
+      </div>`;
+
+  }
+
+}
+
+
+function escapeHtml(value) {
+
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+
+}
+
+
+loadNotifications();
+
+</script>
+
+</body>
+</html>

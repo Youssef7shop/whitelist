@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Social Shop</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="navbar-inner">
+
+    <a href="index.html" class="logo">
+      SocialShop
+    </a>
+
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#how">How It Works</a>
+      <a href="login.html">Login</a>
+
+      <a href="register.html" class="btn btn-primary">
+        Create Account
+      </a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+
+    <h1>
+      Social media services, simple and fast.
+    </h1>
+
+    <p>
+      Manage your social media service orders from one
+      simple dashboard.
+    </p>
+
+    <div class="hero-actions">
+      <a href="register.html" class="btn btn-primary">
+        Get Started
+      </a>
+
+      <a href="#services" class="btn btn-secondary">
+        View Services
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Our Services</h2>
+      <p class="muted">
+        Choose a platform and service from your dashboard.
+      </p>
+    </div>
+
+    <div id="servicesGrid" class="services-grid">
+      <div class="card">
+        Loading services...
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>How it works</h2>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="card">
+        <h3>01 — Create Account</h3>
+        <p class="muted">
+          Create your account in a few seconds.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>02 — Choose Service</h3>
+        <p class="muted">
+          Select the platform and service you need.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>03 — Track Order</h3>
+        <p class="muted">
+          Follow your order from your dashboard.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<script>
+async function loadServices() {
+  const grid = document.getElementById("servicesGrid");
+
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/services"
+    );
+
+    const data = await response.json();
+
+    grid.innerHTML = "";
+
+    data.services.forEach(service => {
+
+      const card = document.createElement("div");
+
+      card.className = "card";
+
+      card.innerHTML = `
+        <h3>${service.platform}</h3>
+        <p>${service.name}</p>
+        <p class="muted">
+          ${service.description || ""}
+        </p>
+      `;
+
+      grid.appendChild(card);
+    });
+
+  } catch {
+    grid.innerHTML = `
+      <div class="card">
+        Unable to load services.
+      </div>
+    `;
+  }
+}
+
+loadServices();
+</script>
+
+</body>
+</html>
